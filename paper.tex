@@ -1,0 +1,503 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cS}{\mathcal S}
+\input{tables.tex}
+\hypersetup{pdftitle={Linking Anonymous Exposures in Cross-Market Stress Tests},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Linking Anonymous Exposures\\in Cross-Market Stress Tests\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+ When a supervisor knows local exposures but lacks common identifiers, which pairs should it link first? We study a decision that a published covariance estimate commits the supervisor to make for every portfolio. A matrix inequality with one scalar per group describes the attainable errors with arbitrary known covariance blocks. With one of two services disrupted, a much smaller set of signed exposures has exactly the same matrix risk. For an unrestricted quadratic forecast, information has no effect on worst-case error until one connected group carries more than half the risk weight. A forecast required to reproduce local variances, and a conservative schedule required to dominate every compatible loss variance, value even the first link. Despite these differences, one design is optimal for all three criteria. In a conditional stress exercise using 574 weekly US futures reports, the median budget for the first improvement is two comparisons, versus thirteen for a halving of the error. Comparisons selected using the preceding report retain most of the benefit of a contemporaneous design. The exercise uses observed concentration ratios and hypothetical dependence on a common service.
+
+\section{Two market reports and one missing fact}
+
+Two markets each report that disruption of one of two services can generate a centered sale of five percentage points of open interest. A supervisor cares about the sum of those sales. The two sales may arrive together, giving a variance of 100. If the service producing the larger sale in the first market produces the smaller sale in the second, the variance is zero. For a spread between the same markets the two answers exchange places. No improvement in the precision of the local reports settles this question. One comparison of service labels settles both.
+
+With more markets the benefit of a comparison depends on what the supervisor has promised to deliver. Consider eight equally exposed markets. A service comparison identifying the relative sign of any two of them reduces the set of covariance scenarios by half. Four disjoint comparisons leave just one sixteenth of the original scenarios. Yet all four answers together leave the best uniform quadratic forecast with exactly its original worst-case error. Connecting five markets with the same four-comparison budget reduces that error. A supervisor required to honor the local reports exactly would place positive value on the first comparison under either design.
+
+This paper gives a decision rule for this information problem. A link is a comparison of two labels whose contents can stay private. For example, a common authority could answer whether the services producing the greater liquidation in two markets coincide. It could report a single bit without releasing a trader's book. This description fixes the information structure. The operational feasibility and confidentiality cost of such a comparison will depend on the institutions involved.
+
+The financial motivation comes from the difficulty of monitoring correlated exposure to a common service, including shared technology used for trading or risk controls. The Financial Stability Board's monitoring report \cite{fsb} considers provider concentration alongside market correlations. The relevant exposure for a directional stress can be quite different from a count of clients. A service supporting large positions on both sides of one contract can leave little net order flow when clients unwind. Which side dominates can change from contract to contract.
+
+The main results separate three decisions. The first is how well any one matrix can forecast variances uniformly. For fixed diagonal covariance blocks, only the largest eigenvalue of each block matters. We obtain an exact reduction that also works with blockwise restrictions on the forecast. For a two-service event the unknowns can be just signs. Arbitrary correlations and the two-service model have different implications for individual portfolios, yet the entire matrix error frontier agrees. We quantify the cost of committing to one matrix.
+
+The second decision is what the risk report must respect. A minimax forecast can trade error in known variances for protection against unknown dependence. We compute the price of forbidding that trade. A conservative matrix that covers every feasible variance presents a different problem. We measure its aggregate burden by the sum of its stand-alone variance charges. This gives a benchmark for a supervisor reluctant to rely on cancellation.
+
+The third decision is where to spend an information budget. In the two-service experiment, a tree linking the largest squared stress exposures minimizes all three losses. Requiring protection against the deletion of any one link costs exactly one comparison when the budget permits a cycle. The result is ex post in the signs and needs no prior distribution of matches. We use weekly position concentrations to measure how much the design matters under explicit stress assignments.
+
+\subsection{Relation to earlier results}
+
+Lobo and Boyd \cite{lobo} optimize worst-case portfolio risk under restrictions on a covariance matrix. Here the object chosen before the portfolio is a variance report. A matrix that is a good upper bound for one book can do badly on a spread. Anand, Craig and von Peter \cite{anand} reconstruct missing financial links and investigate the effects of the resulting network on contagion. We keep all admissible links in the uncertainty set and study the value of acquiring particular pieces of information.
+
+Several mathematical ingredients have close antecedents. The diagonal approximation problem for Hermitian matrices is studied in \cite{alrv}. Chen et al.\ \cite{chen} impose a trace-one diagonal in a related pure-state problem. Johnston, Li and Plosker \cite[Theorem 2]{jlp} obtain a flat region and a square-root branch for a modified \emph{trace} distance. Their scalar formula, multiplied by half the total weight, agrees exactly with our unrestricted operator radius. We explain the identity below. The balanced-vector criterion behind the flat part is also familiar from correlation matrix completion \cite[Theorem 3.4]{saunderson}. These facts matter for attribution. The contribution here is the equivalence across information sets and reporting rules, the resulting design problem, and its financial application. We give direct proofs so that the change in the decision problem is explicit.
+
+The conservative calculation is related to minimum-trace outer ellipsoids for sums of ellipsoids \cite{halder}. Relative signs are an elementary noiseless form of synchronization, in contrast to estimation with noisy observations as in \cite{sync}. Our objective charges for the portfolio uncertainty that remains when full synchronization is too costly. For the empirical inputs, Chincarini and Moneta \cite{cm} use trader concentration in studying commodity crowding. Our exercise uses differences between nested concentration ratios to construct separate directional loads for a common-service stress.
+
+\section{One decision for every portfolio}
+
+There are $m$ groups of exposures. A centered loss vector in group $i$ has known positive semidefinite covariance $B_i$ of size $p_i$. The cross-group covariances are missing. Write
+\[
+ \cX(B)=\{X=X^\top\succeq0:X_{ii}=B_i,\ 1\le i\le m\}.
+\]
+The blocks use the same ordering in every matrix. Every member of this set is realizable, for example by a linear transformation of independent standard normal variates. We use no distributional claim beyond second moments.
+
+A book $w=(w_1,\ldots,w_m)$ has squared Euclidean exposure at most one. Its variance under $X$ is $w^\top Xw$. Units and scaling matter. An exposure constraint $\sum_i w_i^\top H_iw_i\le1$ with fixed positive definite $H_i$ gives the same analysis on replacing $B_i$ by $H_i^{-1/2}B_i H_i^{-1/2}$ and transforming the report back. The empirical exercise fixes its units explicitly.
+
+For one positive semidefinite report $D$ and an admissible set $\mathcal A$, define
+\begin{equation}\label{eq:loss}
+ L(D,\mathcal A)=\sup_{X\in\mathcal A}\sup_{\|w\|_2\le1}
+ |w^\top (X-D)w|=\sup_{X\in\mathcal A}\|X-D\|_{\op}.
+\end{equation}
+The last equality follows from the spectral theorem. We also consider asymmetric tolerances $u,v\ge0$, with $X-D\preceq u I$ bounding underestimation and $D-X\preceq v I$ bounding overestimation. An optional requirement on the known groups is
+\begin{equation}\label{eq:loc}
+     l_i B_i\preceq D_{ii}\preceq h_i B_i,\qquad 0\le l_i\le h_i.
+\end{equation}
+An absent upper bound means that the last inequality is omitted. The \emph{free} report has no local restrictions. The \emph{fitted} report has $l_i=h_i=1$.
+
+Set $\lambda_i=\|B_i\|_{\op}$. A block with $\lambda_i=0$ has zero cross covariances by positive semidefiniteness. It may be removed and restored with a zero report. Unless specified, the remaining $\lambda_i$ are positive. Define
+\[
+  x_i=\sqrt{\lambda_i},\qquad W=\sum_i\lambda_i,\qquad
+  M=\max_i\lambda_i,\qquad T=W-M.
+\]
+The other admissible set will apply when $B_i=z_i z_i^\top$ has rank one. It is
+\[
+ \cS(z)=\{yy^\top:y=(\sigma_1 z_1,\ldots,\sigma_m z_m),\
+                          \sigma_i\in\{-1,1\}\}.
+\]
+The sign within a group has one common ambiguity. All relative orientations \emph{inside} a group are already known.
+
+\begin{theorem}[Reduction of the reporting problem]\label{th:red}
+For $\mathcal A=\cX(B)$, a report meeting \eqref{eq:loc} and both error tolerances exists exactly when there are numbers $d_i\ge0$ such that
+\begin{equation}\label{eq:small}
+ l_i\lambda_i\le d_i\le h_i\lambda_i,\qquad
+ -vI\preceq xx^\top-\diag(d_i)\preceq uI .
+\end{equation}
+The same test is exact for $\mathcal A=\cS(z)$ with its rank-one blocks. In either case a feasible report is $D=\bigoplus_i (d_i/\lambda_i)B_i$.
+\end{theorem}
+
+\begin{proof}
+Conjugate a feasible report by all matrices $\diag(\sigma_i I_{p_i})$ and average. Both admissible sets are invariant under these operations, and the error and local constraints are convex. The average has zero cross blocks. In each group choose a unit eigenvector $e_i$ for $\lambda_i$, taking $e_i=z_i/\sqrt{\lambda_i}$ in the signed case. The full set admits a completion with cross blocks $x_i x_j e_i e_j^\top$. Use one common factor with loadings $x_i e_i$ and independent residuals with covariances $B_i-\lambda_i e_i e_i^\top$. In the signed case use all signs positive. Compressing the averaged report and this completion to the span of the chosen vectors gives \eqref{eq:small} with $d_i=e_i^\top D_{ii}e_i$.
+
+For sufficiency, factor an arbitrary completion as $X=V^\top V$ with column blocks $V_i$. Given $w$, write $V_iw_i=x_i t_i q_i$, where $q_i$ is unit and $t_i=\|V_iw_i\|_2/x_i\le\|w_i\|_2$. A zero term permits arbitrary $q_i$. The Gram matrix $C=(q_i^\top q_j)$ has diagonal one. For the proposed report,
+\[
+ w^\top(X-D)w=t^\top\big[(xx^\top-\diag(d_i))\circ C\big]t ,
+\]
+where $\circ$ denotes entrywise multiplication. This map preserves matrix order and the identity. Indeed, the entrywise product of two Gram matrices is the Gram matrix of the corresponding tensor products. Use \eqref{eq:small} and $\|t\|_2\le\|w\|_2$. The construction works for the entire set of completions and hence for its signed subset.
+\end{proof}
+
+The test reduces even large local systems to one variable per group. Its equivalence is a property of the reporting decision. In three equally loaded scalar markets, unit vectors spaced by $120$ degrees make the sum of the three losses vanish. Three signs of equal magnitude always have a nonzero sum. A report tailored solely to that sum could exploit the difference.
+
+\subsection{The free radius and a sharp test portfolio}
+
+\begin{theorem}\label{th:rad}
+For either admissible set in Theorem~\ref{th:red} the minimum of \eqref{eq:loss} is
+\begin{equation}\label{eq:free}
+ R=\begin{cases}
+ W/2,&2M\le W,\\
+ \sqrt{M(W-M)},&2M> W .
+ \end{cases}
+\end{equation}
+When $2M\le W$, one may take every $d_i=W/2$. When $2M>W$, place the largest weight first and take $d_1=M$, $d_i=T$ for $i>1$. A single group has zero error, as does an empty system.
+\end{theorem}
+
+\begin{proof}
+In the first case $xx^\top$ has spectrum in $[0,W]$, which gives the upper bound. In the second case assume $T>0$. In the plane spanned by the first coordinate and the normalized tail of $x$, the difference in \eqref{eq:small} has zero diagonal and off-diagonal entries $\sqrt{MT}$. It is $-T I$ on the orthogonal complement. Since $T\le\sqrt{MT}$ the claim follows from the reduction.
+
+For a lower bound we can use all covariance completions by Theorem~\ref{th:red}. In the first case take the unit book with blocks $w_i=x_i e_i/\sqrt W$. The common factor construction in the proof of the theorem gives variance $W$. Assigning the top directions instead to unit factors $q_i$ such that $\sum_i\lambda_i q_i=0$ gives variance zero. The residuals still have no loading on the book.
+
+For completeness, vectors of lengths $b_i>0$ in the plane can have resultant length anywhere between $\max(2\max_i b_i-\sum_i b_i,0)$ and $\sum_i b_i$. Inductively, if $[a,b]$ is the preceding interval and the next length is $c$, the new minimum is $\max(a-c,c-b,0)$ and the maximum is $b+c$. All intermediate values occur by continuity on the connected set of directions. This proves the required cancellation at $2M\le W$.
+
+In the second case take $w_1=e_1/\sqrt2$ and $w_i=x_i e_i/\sqrt{2T}$ for $i>1$. Align the tail factors, then give the first one either orientation. The two variances $(\sqrt M\pm\sqrt T)^2/2$ differ by $2\sqrt{MT}$. Any answer on this book must err by at least half the difference. The one-group and empty cases are immediate.
+\end{proof}
+
+The identity with \cite{jlp} can now be stated precisely. Put $\rho=xx^\top/W$. Their modified trace distance minimizes $\|\rho-P\|_1$ over diagonal $P\succeq0$, with $\|\cdot\|_1$ denoting the sum of singular values. The value is $2R/W$. For $2M\le W$ they take $P=0$. Our normalized diagonal is $P+I/2$. For $2M>W$ their choice places $(M-T)/W$ on the leading coordinate and zero elsewhere. Our normalized diagonal is then $P+(T/W)I$. The shift centers the relevant extreme eigenvalues for operator loss. The matrix reduction permits the same calculation with arbitrary local ranks, and with local restrictions for which the shift may be inadmissible.
+
+\subsection{The cost of committing to a matrix}
+
+Suppose the supervisor can answer separately for each book. Let $R_{\rm ask}$ be the infimum of the uniform loss when $w^\top Dw$ in \eqref{eq:loss} is replaced by an arbitrary function of $w$. The midpoint of the smallest and largest possible variance is optimal at every $w$.
+
+\begin{proposition}\label{pr:ask}
+For $\cX(B)$, $R_{\rm ask}=R$. For $\cS(z)$, put $W_J=\sum_{i\in J}\lambda_i$. Then
+\[
+  R_{\rm ask}=\max_{J\subseteq\{1,\ldots,m\}}\sqrt{W_J(W-W_J)},
+  \qquad R_{\rm ask}\le R\le\frac{3}{2\sqrt2}R_{\rm ask}.
+\]
+The constant is sharp.
+\end{proposition}
+\begin{proof}
+The books used for the lower bound in Theorem~\ref{th:rad} settle the full set. In the signed case twice the optimal error is the largest difference between two answers on any unit book. Maximizing over books first gives the operator diameter of the admissible set. Two sign vectors that differ on $J$ can be written $a+b$ and $a-b$, where $a,b$ have disjoint block supports and squared lengths $W_J,W-W_J$. The difference of outer products is $2(ab^\top+ba^\top)$, of norm $2\|a\|\|b\|$.
+
+If a weight exceeds $W/2$, the largest singleton attains the free radius. Otherwise some subset has weight in $[W/3,2W/3]$. Either one weight is in that interval, or adding weights below $W/3$ up to the first crossing of $W/3$ suffices. The lower bound on $R_{\rm ask}$ is then $\sqrt{2}W/3$. Three equal weights attain it.
+\end{proof}
+
+\section{Reports that respect local estimates or cover all losses}
+
+\subsection{The price of exact local fit}
+
+The free report is an approximation for a uniform loss function. For example, in eight independent reporting groups of unit weight, its chosen diagonal can be four even when every reported variance is one. A risk office publishing a covariance completion will ordinarily rule that out. We therefore keep a separate benchmark that reproduces every observed block.
+
+\begin{theorem}\label{th:fit}
+For either set, the fitted minimax report can be taken as $\bigoplus_i B_i$. If at least two groups have positive weight, its error $F$ is the unique positive solution of
+\begin{equation}\label{eq:fit}
+  \sum_i\frac{\lambda_i}{F+\lambda_i}=1.
+\end{equation}
+Otherwise $F=0$. In all cases $R\le F\le 2R$, with ratios tending to two for increasingly many equally weighted groups.
+\end{theorem}
+\begin{proof}
+Equation \eqref{eq:small} forces $d_i=\lambda_i$. The difference $A=xx^\top-\diag(\lambda_i)$ has nonnegative entries. Thus $|b^\top A b|\le |b|^\top A|b|$ with componentwise absolute values, so its operator norm is its largest eigenvalue. For at least two groups this eigenvalue is positive. At a positive eigenvalue $f$, an eigenvector $b$ satisfies $b_i=x_i(x^\top b)/(f+\lambda_i)$ and $x^\top b\ne0$. Taking the inner product with $x$ gives \eqref{eq:fit}. The left side decreases continuously from the number of groups to zero.
+
+The lower comparison is by restriction. The fitted report is itself in $\cX(B)$, so its distance from any member is bounded by that set's diameter, at most $2R$. The signed set gives the same fitted loss by Theorem~\ref{th:red}. For $m\ge2$ unit weights, $F=m-1$ and $R=m/2$.
+\end{proof}
+
+\subsection{A conservative schedule}
+
+A supervisor may require $D\succeq X$ for every admissible $X$, so no portfolio is undercharged in variance units. Consider two costs. The first is the worst overcharge on any one normalized portfolio. The second is the sum $\tr D$ of the stand-alone charges on the unit coordinate exposures. Trace depends on the chosen units. It is a transparent aggregate accounting criterion, with no translation to statutory capital intended.
+
+\begin{proposition}\label{pr:safe}
+The least worst overcharge of a conservative report is $2R$. The least trace is
+\begin{equation}\label{eq:trace}
+   C=\left(\sum_i\sqrt{\tau_i}\right)^2,\qquad \tau_i=\tr B_i .
+\end{equation}
+A report attaining \eqref{eq:trace} is block diagonal with blocks $\alpha_i B_i$, where $\alpha_i=\sum_j\sqrt{\tau_j}/\sqrt{\tau_i}$. With upper bounds $D_{ii}\preceq h_iB_i$ and positive finite $h_i$, a conservative report exists exactly when $\sum_i 1/h_i\le1$.
+\end{proposition}
+\begin{proof}
+Adding $RI$ to a free optimizer gives the first upper bound. Conversely, if a conservative matrix has worst overcharge $b$, subtract $(b/2)I$ to obtain a symmetric report of absolute error at most $b/2$. For a symmetric report with negative eigenvalues one may instead use the reduction argument without the restriction $d_i\ge0$. Its lower bound in Theorem~\ref{th:rad} still holds, since the two possible answers to the test book do not depend on definiteness of the forecast. Hence $b\ge2R$.
+
+For trace, average over signs as before, and restrict to the ranges of the $B_i$. This compression loses no necessary coverage and cannot raise trace. Let $\alpha_i$ be the minimum of $b^\top D_{ii}b/(b^\top B_i b)$ on the nonzero range of $B_i$. The minimum is attained and satisfies $\alpha_i\ge1$. Choose minimizing directions, one in each block, normalized to local variance one. All the resulting scalar losses can be perfectly aligned. To see this, in each block factor $B_i=V_i^\top V_i$ and rotate the unit image of the chosen direction onto one common vector. In the signed case, choose the orientations that make these scalar losses agree. Coverage on the span of these directions requires
+\[
+   \left(\sum_i a_i\right)^2\le\sum_i\alpha_i a_i^2
+   \quad\text{for all }a,\qquad\text{equivalently}\quad
+   \sum_i1/\alpha_i\le1.
+\]
+The converse for blocks $\alpha_i B_i$ follows by the triangle inequality for factor images and weighted Cauchy--Schwarz. This also proves the assertion about the caps. Finally
+\[
+   \tr D\ge\sum_i\alpha_i\tau_i
+      \ge \frac{(\sum_i\sqrt{\tau_i})^2}{\sum_i1/\alpha_i}
+      \ge \left(\sum_i\sqrt{\tau_i}\right)^2.
+\]
+The proposed multipliers give equality.
+\end{proof}
+
+In the signed case $\tau_i=\lambda_i$. We report $C-W$, the extra trace above the charge under full information. The conservative report that minimizes trace need not minimize the worst overcharge. The former uses square roots of group weights, whereas the latter can be flat over many weights.
+
+\section{Which labels to compare}
+
+There are $n$ original markets with nonzero known local loads, each up to a sign. Write $b_j$ for the squared norm of the load in market $j$, ordered $b_1\ge\cdots\ge b_n>0$. A comparison of markets $i,j$ reveals the product of their two signs. Comparisons are exact and cost one each. A graph records the pairs compared. Within a connected component, multiplying comparison outcomes along a path gives all relative signs. Across components there is still an independent choice of overall sign. Every such choice is consistent with the answers.
+
+The resulting uncertainty set is exactly $\cS(z)$ with one vector $z_i$ per component. Its blocks concatenate the signed market loads. Thus $\lambda_i$ is the sum of the $b_j$ in component $i$. There is no cross term in this squared norm because the coordinates are distinct. In particular $W$ remains fixed. This is the point at which the two-service assumption matters. A generic higher-rank covariance obtained by measuring an unknown cross block need not have additive top eigenvalue.
+
+\begin{theorem}[An optimal comparison plan]\label{th:design}
+With all pairs eligible and $0\le k\le n-1$, a tree on the first $k+1$ markets simultaneously minimizes $R$, $F$, and $C$. No policy adapting the edges to earlier signs can improve on these values, even path by path. For $3\le k\le n$, a cycle on the first $k$ markets is optimal against deletion of any one recorded answer from a fixed design of $k$ comparisons.
+\end{theorem}
+\begin{proof}
+The tree gives component weights
+\[
+     v^*=\left(\sum_{j=1}^{k+1}b_j,\ b_{k+2},\ldots,b_n\right).
+\]
+Pad all weight lists by zeros. The largest $j$ components in any graph with at most $k$ edges contain at most $k+j$ vertices in total, since a connected component on $s$ vertices costs at least $s-1$ edges. Their combined weight is at most the sum of the first $\min(k+j,n)$ weights. These are the prefix sums of $v^*$ in decreasing order. Thus $v^*$ majorizes every feasible list $v$.
+
+The free radius is nonincreasing in the largest weight. For both remaining criteria we need $\sum_i f(v_i^*)\le\sum_i f(v_i)$ for increasing concave $f$ vanishing at zero. Indeed, for any $t$ the sum $\sum_i(v_i-t)_+$ is the maximum over prefix lengths $j$ of the prefix sum minus $jt$, and is largest for $v^*$. Subtract from the common total to get the desired inequality for $f(s)=\min(s,t)$. Increasing concave polygonal functions through the origin are nonnegative combinations of such functions and the identity. Interpolate on the finite set of weights. Use $f(s)=\sqrt{s}$ for $C$ and $f(s)=s/(s+r)$ for each $r>0$ in \eqref{eq:fit}. The zero-error case follows directly.
+
+The same argument applies after every transcript of an adaptive policy. Given the transcript, all sign patterns consistent with its edges produce that same transcript by induction on its length, fixing any random seed. The radii depend only on the graph. Finally, after one deletion at most $k-1$ edges remain. A cycle on $k$ vertices attains the optimal $k-1$ edge partition after every deletion.
+\end{proof}
+
+With restrictions on eligible pairs the free problem still has an exact graph interpretation. Maximize the weight of a connected vertex set of at most $k+1$ vertices in the eligibility graph. Its spanning tree realizes this weight, and any component of a feasible plan supplies such a set. This statement covers barriers to moving data across jurisdictions without assuming them away in a proposed implementation.
+
+\subsection{What it costs to get past the flat region}
+
+Put $s_k=\sum_{j\le k+1} b_j/W$. If no initial market is dominant, the ratio of the best error at budget $k$ to its starting level is
+\begin{equation}\label{eq:ratio}
+   g(s_k)=
+   \begin{cases}
+       1,&s_k\le1/2,\\
+       2\sqrt{s_k(1-s_k)},&s_k>1/2 .
+   \end{cases}
+\end{equation}
+A strict gain occurs exactly at $s_k>1/2$. For a reduction by at least a fraction $a\in(0,1]$, the threshold is
+\[
+ s_k\ \ge\ \frac{1+\sqrt{\,1-(1-a)^2\,}}{2}.
+\]
+A ten percent reduction requires about 71.8 percent of the weight, a halving about 93.3 percent. If the initial maximum already exceeds one half, use $g(s_k)/g(s_0)$. The denominator is positive for at least two positive weights. Merging two positive groups always decreases $F$ and $C$ strictly, by strict subadditivity of the two functions used in the proof.
+
+At $s=1/2+\delta$ the gain is $1-\sqrt{1-4\delta^2}$, of order $\delta^2$. Just passing the threshold has little effect. This explains why a design can improve the free report in nearly every week but leave a large average loss.
+
+\begin{example}
+With weights $4,3,2,1$, the free error starts at $5$. Linking the two heaviest markets gives $\sqrt{21}$, versus $5$ for linking the two lightest. Two comparisons forming two separate pairs leave the larger pair with weight at most $7$. A tree on the first three reaches $9$ and reduces the error to $3$. The fitted-error distinction already matters at one edge. Even the lightest pair lowers the fitted loss because its new group supplies exact within-pair covariance.
+\end{example}
+
+\section{An application to directional liquidation}
+
+\subsection{What a public concentration report identifies}
+
+We use the US Commodity Futures Trading Commission (CFTC) Legacy Futures Only reports, all maturities \cite{data,definitions}. For each contract and date, $L_4,L_8$ are the shares of open interest held by the four and eight largest net longs, respectively. The analogous $S_4,S_8$ are positive magnitudes on the net short side. All four are in percentage points. Netting offsets a trader's long and short positions within the report. The concentration rankings include commercial and noncommercial reportable traders. They differ from the gross rankings, under which a trader can appear on both sides.
+
+Here is a stress experiment in which the four numbers have a precise use. Within each market take the eight largest net positions of each sign. Two external services each support four of these longs and four of these shorts. Condition on a disruption hitting just one service, with either equally likely. Affected mandates unwind their net positions, and all other mandates stay put. Define $Y$ as sales minus purchases, scaled by market open interest. A market's two values of $Y$ have mean $(L_8-S_8)/2$. We study the variance around that mean. In particular, the exercise is conditional on an event, with no assumed frequency of disruptions.
+
+Service use is specified by mandate and market. The same firm can use different services for distinct mandates. There is no restriction relating assignments across dates. The shock is common to markets within one date. If the larger sale is associated with service A in market $j$, let $\sigma_j=1$, and otherwise let $\sigma_j=-1$. Write $a_j$ for half the absolute difference in the two sale amounts. Then
+\[
+   Y_j-\mathbb E Y_j=\sigma_j a_j Z,\qquad
+   \Pr(Z=1)=\Pr(Z=-1)=1/2 ,
+\]
+where $Z=1$ denotes disruption of A. The unknown signs give exactly the signed model. Swapping the two service labels within a market changes none of its position data. Comparisons reveal which markets have the same orientation. No actual service identities, market impacts, losses in dollars, or use of AI can be inferred from this construction.
+
+\begin{proposition}[A sharp local envelope]\label{pr:loads}
+Write $d_L=2L_4-L_8$ and $d_S=2S_4-S_8$. For an unrounded book both are nonnegative. Among assignments with the stated counts the largest centered amplitude is
+\begin{equation}\label{eq:cross}
+   a^{\rm cross}=(d_L+d_S)/2.
+\end{equation}
+It is attained by putting the four largest longs with shorts ranked five to eight. Assigning the four largest longs with the four largest shorts instead gives
+\begin{equation}\label{eq:parallel}
+   a^{\rm par}=|d_L-d_S|/2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+If one service gets long and short totals $\ell,s$, the signed half-difference is $\ell-s-(L_8-S_8)/2$. The largest possible $\ell$ is $L_4$ and the smallest possible $s$ is $S_8-S_4$. These choices can be made together. Reversing both choices gives the opposite endpoint. Choosing $\ell=L_4$, $s=S_4$ proves \eqref{eq:parallel}. Nonnegativity follows by comparing the first four positions with the next four on each side.
+\end{proof}
+
+The crossed assignment attains the maximum for every microbook consistent with the unrounded totals. The parallel assignment is an observable alternative and need not minimize the amplitude. We evaluate each assignment as a separate specification. In particular, conditioning on the maximizing local assignment and leaving the signs unknown differs from allowing amplitudes themselves to be unknown. Local envelopes do not identify local realizations.
+
+We measure a portfolio of market pressures in percentage points with a Euclidean weight constraint. Its variance has units of squared percentage points. A large Treasury contract and a smaller contract each have their own open interest as denominator. This is an exercise in standardized order pressure. Dollar loss would require contract multipliers, common price units and an impact model. A diagonal rescaling to another specified exposure norm would enter the weights quadratically.
+
+\subsection{Panel and replication}
+
+The eleven annual archives for 2015--2025 have 153,342 rows. We require at least eight noncommercial traders on each directional side of the futures-only report. The CFTC separates the matched part of noncommercial positions into spreading \cite{definitions}. The count screen is a sufficient check on the existence of eight net positions of each sign. It does not restrict the top ranks to noncommercial traders. Of 46,125 rows that pass, 43 contract codes pass on all 574 report dates from 6 January 2015 through 30 December 2025, giving 24,682 rows. The count and balance tests select active, continuing contracts.
+
+For the primary exercise we choose 22 contracts spanning rates, equities and volatility, currencies, energy, metals, grains and livestock. Table~\ref{tab:codes} gives the codes. The list is a design choice based on sector coverage. We also use 40 series after removing all three codes ending in a plus sign, then all 43. The latter deliberately includes both consolidated series and components, so it is a sensitivity exercise with overlapping coordinates. The full-window screen is used in every year, including in the historical comparisons below.
+
+\begin{table}[htbp]
+\centering
+\caption{Primary futures reports by CFTC contract market code}\label{tab:codes}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+Market&Code&Market&Code\\\midrule
+US Treasury two-year&042601&Australian dollar&232741\\
+US Treasury five-year&044601&WTI crude oil&067651\\
+US Treasury ten-year&043602&Natural gas&023651\\
+US Treasury bond&020601&Gold&088691\\
+E-mini S\&P 500&13874A&Silver&084691\\
+Nasdaq mini&209742&Copper&085692\\
+VIX&1170E1&Corn&002602\\
+Euro&099741&Soybeans&005602\\
+Japanese yen&097741&Soft red winter wheat&001602\\
+British pound&096742&Live cattle&057642\\
+Canadian dollar&090741&Lean hogs&054642\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We checked the archive extract against the separate CFTC Public Reporting Environment endpoint \cite{pre}. The date and code keys and all eleven numerical fields agree for all 24,682 rows. Both channels distribute CFTC data. Agreement checks extraction and field definitions, while any error common to the agency's records would survive. The input archive hashes, source URLs, contract-name variants and inclusion rules accompany the snapshot.
+
+\paragraph{A report one can work through.}
+On 30 December 2025 the Australian dollar contract has $(L_4,L_8,S_4,S_8)=(34.6,44.8,59.9,69.9)$. The two services in the crossed design generate sales of $34.6-10.0=24.6$ and $10.2-59.9=-49.7$. The mean is $-12.55$ and the centered amplitude is $37.15$. The parallel amplitude falls to $12.75$. The open interest and the positions are unchanged.
+
+In the crossed specification the next three market amplitudes are $29.80$ for the Canadian dollar, $24.35$ for the British pound and $22.65$ for the euro. The sum of all 22 squared amplitudes is $6{,}239.1175$. The three largest contribute 45.86 percent. The four largest contribute 54.08 percent. Consequently a tree of three links is the first possible improvement. Six links are needed for a ten percent reduction and thirteen for a halving on this date.
+
+\section{How much information changes the report}
+
+For each week we sort the markets by squared amplitude. We compute the first budget at which $R$ falls strictly and the smallest budgets giving reductions of at least 10, 25 and 50 percent of its own initial level. Every reported gain is relative to that week's starting value for the same criterion. We take a mean or median across weeks only after computing those relative changes. The observations are a finite sequence of stress experiments with serial dependence. We attach no sampling error bars or causal interpretation to those summaries.
+
+\begin{table}[htbp]
+\centering
+\caption{Weekly medians under alternative service assignments and panels}\label{tab:univ}
+\setlength{\tabcolsep}{4bp}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Specification&$n$&Share&$R_0$&$F_0/R_0$&First&10\%&25\%&50\%&Dom.\\\midrule
+\UniverseRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\linewidth}
+\small Share is the largest initial weight as a percentage of the total. $R_0$ is in squared percentage points. The four budgets count links. Dom.\ counts weeks with an initially dominant market out of 574. Both broad panels use the crossed assignment.
+\end{minipage}
+\end{table}
+
+The first gain requires one link in 15 weeks, two in 313, three in 210 and four in 36 under the primary specification. Even an optimally placed single link has zero effect on the free radius in 559 weeks. In the parallel specification, local cancellation is substantial. The median of the paired ratios of crossed to parallel radii is 7.24. The same public data therefore admit very different levels of cross-market exposure. The median number of comparisons required to halve the error falls from thirteen to eight, and the largest market already dominates in 89 weeks.
+
+The broader panels spread the weights across more coordinates. In the 40-series panel the median first improvement requires four links and the median halving requires 22. Dropping one market at a time from the primary panel gives median first budgets ranging from two to three and median halving budgets from twelve to thirteen. A single contract is not driving the large separation between the two targets.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.96\linewidth,height=7.4cm,xmin=0,xmax=21,ymin=0,ymax=101,
+xtick={0,3,6,9,12,15,18,21},ytick={0,20,40,60,80,100},
+xlabel={Number of comparisons},ylabel={Mean reduction (\%)},
+tick label style={font=\small},legend style={font=\small,draw=none,at={(.98,.03)},anchor=south east},
+axis lines=left,clip=false]
+\addplot[black,thick,mark=*,mark size=1.25pt] coordinates {\CurveFree};
+\addlegendentry{Free error}
+\addplot[black,dashed,thick,mark=square,mark size=1.6pt] coordinates {\CurveFit};
+\addlegendentry{Fitted error}
+\addplot[black,densely dotted,thick,mark=triangle*,mark size=1.8pt] coordinates {\CurveCover};
+\addlegendentry{Excess trace}
+\end{axis}
+\end{tikzpicture}
+\caption{Value of connecting the largest exposures. Each line averages within-week percentage reductions from zero links, for 22 markets and 574 dates. Excess trace is $C-W$. All three losses reach zero at 21 links.}\label{fig:gains}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Gains from a tree on the largest current loads, 2015--2025}\label{tab:budget}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Links&Free&Fitted&Excess trace&Share&Any gain&Halved\\\midrule
+\BudgetRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.94\linewidth}
+\small All entries after Links are percentages. The first three are mean reductions. Share is the mean largest component share. The last two give the frequency of strict gain and of at least a halving for the free error. Rounding to two decimals hides a mean free gain of about 0.0021 percent at one link.
+\end{minipage}
+\end{table}
+
+One comparison reduces the fitted error by 6.17 percent and the excess trace by 13.22 percent, measured as averages of weekly percentage reductions. With five comparisons the three gains are 10.14, 32.71 and 53.02 percent respectively. The comparison graph is the same across these decisions. Its economic value changes considerably with the permitted form of reporting.
+
+At ten comparisons the free error has fallen by about 37 percent on average, yet only 4.01 percent of weeks achieve a halving. By thirteen comparisons that frequency is 73.69 percent. An authority interested in reliably reaching a target can therefore have a very different budget from one interested in a given average reduction. Table~\ref{tab:year} shows the time variation. The annual median halving budget ranges from eleven to fourteen.
+
+\begin{table}[htbp]
+\centering
+\caption{Primary exercise by report year}\label{tab:year}
+\setlength{\tabcolsep}{5bp}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Year&Weeks&$R_0$&First&10\%&25\%&50\%&Gain at ten\\\midrule
+\AnnualRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.92\linewidth}\small
+Annual medians of weekly statistics. The last column is the percentage reduction in free error at ten links. The entries under 10, 25 and 50 percent count links.
+\end{minipage}
+\end{table}
+
+\subsection{Selecting markets before the report arrives}
+
+The current ranking needs contemporaneous exposure data before the comparisons are chosen. To examine costs of a stale ranking, we fix the first 261 weeks, 2015--2019, as a design window. We then evaluate the remaining 313 report dates through 2025. The assignments and link answers pertain to the evaluation week in all cases. Only pair selection is time constrained.
+
+Previous uses the preceding report's squared amplitudes. Trailing year uses the preceding 52 reports' mean squared amplitudes. Frozen uses the design-window means. Net size and Gross size freeze the design-window mean of the square of the sum of both top-eight percentages, on net and gross rankings respectively. These are footprint proxies without the four-versus-eight contrast. Ties are broken by ascending market code. All five use trees on the first $k+1$ markets of their ranking.
+
+Current is the contemporaneous optimum. Pairs uses the same current ranking, joining first to second, third to fourth, and so on. It measures the cost of forgoing transitive information. Cycle uses the current top $k$ markets and withstands one missing comparison. The other plans in Table~\ref{tab:design} are evaluated with no missing answers. The exercise uses the final archive and consecutive report dates. Delayed releases, subsequent revisions and the full-window selection of continuing markets preclude a real-time trading interpretation.
+
+\begin{table}[htbp]
+\centering
+\caption{Pair selection in the 313 evaluation weeks, 2020--2025}\label{tab:design}
+\setlength{\tabcolsep}{4.7bp}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+Links&Design&Mean&Median&Positive&Fitted&Excess trace\\\midrule
+\DesignRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.96\linewidth}
+\small Mean and Median describe the percentage reduction in free error. Positive is the percentage of weeks with a strict reduction. The last two columns are mean percentage reductions in the other criteria. The tiny mean gain for Pairs rounds to zero.
+\end{minipage}
+\end{table}
+
+A ranking one report old captures $34.94/35.66$, about 98 percent of the mean gain achievable at ten links. The fixed ranking captures about 73 percent. There is no consistent ordering of the frozen exposure and footprint rankings. At five links, Frozen and Net size select the same six markets. At ten links the two footprint rankings choose the same eleven markets and both do better than Frozen. Vintage matters as well as the score.
+
+Graph structure has greater consequences here. For Pairs the heaviest connected group always consists of the first two markets. Its free error stays the same whether five or ten pairs are checked. The mean improvement is about 0.004 percent at either budget. Yet at ten pairs its mean excess trace falls by 51.85 percent. The transitive value of knowing which local pressures point in the same direction depends on how the final report will be used.
+
+The cycle sacrifices one market of coverage. With ten comparisons it retains a mean free gain of 29.90 percent even after any one missing answer. This is a deletion guarantee for a known missing record. A wrong answer marked as valid raises a different problem.
+
+\subsection{Sensitivity to the displayed precision}
+
+Treat each displayed concentration as lying within 0.05 percentage point of a latent value. This is an explicit nearest-tenth sensitivity assumption. By \eqref{eq:cross} each amplitude changes by at most 0.15. Let $a_j$ be the displayed crossed amplitudes in decreasing order and define
+\[
+ L_t=\sum_{j=1}^t\max(a_j-0.15,0)^2,\qquad
+ U_t=\sum_{j=1}^t(a_j+0.15)^2 .
+\]
+For $t=k+1$, the optimal linked share for the perturbed weights lies in
+\begin{equation}\label{eq:box}
+ \left[\frac{L_t}{L_t+U_n-U_t},\
+       \frac{U_t}{U_t+L_n-L_t}\right].
+\end{equation}
+For the lower endpoint, use the displayed leading set even if its ranks move. Its numerator is at least $L_t$ and its complement at most $U_n-U_t$. For the upper endpoint every set of size $t$ has numerator at most $U_t$ and complement at least $L_n-L_t$. Thus the bounds allow reorderings and ignore any helpful cross-restrictions among the four concentrations.
+
+In every primary week the upper endpoint for $t=1$ is below one half. Applying the decreasing function \eqref{eq:ratio} gives weekly intervals for the minimum budgets. Both endpoint medians are two for the first improvement and thirteen for a halving. The two bounds agree on the exact weekly budget on 481 and 313 dates respectively. The median intervals for the 10 and 25 percent targets are $[5,6]$ and $[8,9]$. Stability of the median can coexist with meaningful uncertainty about individual weeks.
+
+\section{Interpretation and limits}
+
+A reporting choice can change the case for data collection. If a desk wants a quadratic approximation with small worst absolute error, isolated comparisons may have no value under that criterion. If it must fit local reports or charge each portfolio conservatively, the same comparisons already have value. A claim about the optimal information budget should therefore specify a loss, a benchmark and a threshold for improvement. The common tree result makes that comparison especially transparent.
+
+There are practical limits to the result. First, the two-label assumption yields a single conditional factor and one ambiguity per connected component. Many providers with overlapping mandates or several joint failures can leave additional ambiguity even after a tree has been observed. The block reduction remains available whenever local covariance blocks are known and missing cross blocks are unrestricted. The additivity step in the tree theorem then requires separate justification. Second, nonlinear price impact, endogenous hedging and persistence of provider mandates lie outside the scenario. Third, the calculations do not estimate comparison costs or outage probabilities. They quantify what a specified information budget can accomplish conditional on the stress. Finally, a service registry can contain more information than one relative sign. A redesign that also reveals positions or identities would change the feasible set.
+
+A useful empirical extension would compare the two assignments with confidential, time-stamped service mappings, retaining separate measures for the error in each local loading and the error in cross-market orientation. Public position concentrations alone leave both specifications feasible. Their large difference in Table~\ref{tab:univ} is itself a reason to distinguish those two measurements.
+
+\section*{Replication}
+
+The companion repository contains the weekly extract and annual source hashes. With Python 3.10 or later and its standard library, run \texttt{python verify.py}. The program regenerates four panel specifications, the historical policy comparisons, table rows and figure coordinates, and compares them with the supplied files. The optional \texttt{extract.py} and \texttt{crosscheck.py} rebuild the extract and compare it with the public reporting endpoint respectively. The snapshot run needs no network.
+
+The series use integer twentieths of a percentage point for amplitudes. Comparisons of squared radii and the reporting-precision bounds use integer arithmetic. The fitted radius uses 54 bisection steps. Separate finite tests use rational semidefinite elimination on signed matrices and enumerate graphs on up to five vertices. They supplement the proofs and test the implementation. They give no evidence on the actual market allocation of services.
+
+\section*{Acknowledgment}
+The author thanks Astra, the OpenAI Codex assistant, for proposing the question, developing the reductions and proofs, constructing the stress scenarios, retrieving and checking the public data, writing the replication software and drafting the manuscript. The author set the research and replication objectives. The US Commodity Futures Trading Commission is the source of the position data. The calculations, assumptions and interpretations are independent of the Commission.
+
+\begin{thebibliography}{99}
+\bibitem{alrv} E. Andruchow, G. Larotonda, L. Recht and A. Varela.
+A characterization of Hermitian matrices with variable diagonal and smallest operator norm.
+\href{https://arxiv.org/abs/1104.3841}{arXiv:1104.3841}, 2011.
+\bibitem{anand} K. Anand, B. Craig and G. von Peter.
+\href{https://www.bis.org/publ/work455.htm}{Filling in the blanks. Network structure and interbank contagion}.
+BIS Working Papers 455, 2014.
+\bibitem{sync} A. S. Bandeira, N. Boumal and A. Singer.
+Tightness of the maximum likelihood semidefinite relaxation for angular synchronization.
+\href{https://arxiv.org/abs/1411.3272}{arXiv:1411.3272}, 2014.
+\bibitem{chen} J. Chen, S. Grogan, N. Johnston, C.-K. Li and S. Plosker.
+\href{https://doi.org/10.1103/PhysRevA.94.042313}{Quantifying the coherence of pure quantum states}.
+\emph{Physical Review A} 94 (2016), 042313.
+\bibitem{cm} L. B. Chincarini and F. Moneta.
+\href{https://doi.org/10.1016/j.eneco.2021.105443}{The challenges of oil investing. Contango and the financialization of commodities}.
+\emph{Energy Economics} 102 (2021), 105443.
+\bibitem{fsb} Financial Stability Board.
+\href{https://www.fsb.org/2025/10/monitoring-adoption-of-artificial-intelligence-and-related-vulnerabilities-in-the-financial-sector/}{Monitoring Adoption of Artificial Intelligence and Related Vulnerabilities in the Financial Sector}. October 2025.
+\bibitem{halder} A. Halder. Smallest ellipsoid containing $p$-sum of ellipsoids with application to reachability analysis.
+\href{https://arxiv.org/abs/1806.07621}{arXiv:1806.07621}, 2018.
+\bibitem{jlp} N. Johnston, C.-K. Li and S. Plosker.
+The modified trace distance of coherence is constant on most pure states.
+\href{https://arxiv.org/abs/1708.06967}{arXiv:1708.06967}, Theorem 2, 2017.
+\bibitem{lobo} M. S. Lobo and S. Boyd.
+\href{https://web.stanford.edu/~boyd/papers/risk_bnd.html}{The worst-case risk of a portfolio}. Technical report, September 2000.
+\bibitem{saunderson} J. Saunderson, V. Chandrasekaran, P. A. Parrilo and A. S. Willsky.
+\href{https://doi.org/10.1137/120872516}{Diagonal and low-rank matrix decompositions, correlation matrices, and ellipsoid fitting}.
+\emph{SIAM Journal on Matrix Analysis and Applications} 33 (2012), 1395--1416.
+\bibitem{data} US Commodity Futures Trading Commission.
+\href{https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm}{Commitments of Traders historical compressed data}.
+Legacy Futures Only, annual files for 2015--2025.
+\bibitem{definitions} US Commodity Futures Trading Commission.
+\href{https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm}{Commitments of Traders explanatory notes}.
+Spreading, number of traders, percentages and concentration ratios.
+\bibitem{pre} US Commodity Futures Trading Commission.
+\href{https://publicreporting.cftc.gov/Commitments-of-Traders/Legacy-Futures-Only/6dca-aqww}{Public Reporting Environment, Legacy Futures Only}, dataset 6dca-aqww. Archive and API accessed 13 December 2026, Beijing time.
+\end{thebibliography}
+\end{document}
