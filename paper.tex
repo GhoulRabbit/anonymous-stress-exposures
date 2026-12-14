@@ -29,39 +29,44 @@
 \newcommand{\cX}{\mathcal X}
 \newcommand{\cS}{\mathcal S}
 \input{tables.tex}
+\input{collection.tex}
 \hypersetup{pdftitle={Linking Anonymous Exposures in Cross-Market Stress Tests},pdfauthor={Zirun Nie}}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Linking Anonymous Exposures\\in Cross-Market Stress Tests\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 1.0
+13 December 2026 \quad Version 2.0
 \end{center}
 \noindent\textbf{Abstract.}
- When a supervisor knows local exposures but lacks common identifiers, which pairs should it link first? We study a decision that a published covariance estimate commits the supervisor to make for every portfolio. A matrix inequality with one scalar per group describes the attainable errors with arbitrary known covariance blocks. With one of two services disrupted, a much smaller set of signed exposures has exactly the same matrix risk. For an unrestricted quadratic forecast, information has no effect on worst-case error until one connected group carries more than half the risk weight. A forecast required to reproduce local variances, and a conservative schedule required to dominate every compatible loss variance, value even the first link. Despite these differences, one design is optimal for all three criteria. In a conditional stress exercise using 574 weekly US futures reports, the median budget for the first improvement is two comparisons, versus thirteen for a halving of the error. Comparisons selected using the preceding report retain most of the benefit of a contemporaneous design. The exercise uses observed concentration ratios and hypothetical dependence on a common service.
+A supervisor can ask how large an exposure is or whether two markets depend on the same service. Which should it ask first? We study a covariance report judged by its largest variance error across portfolios and feasible allocations. When local magnitudes lie between two nonnegative vectors and only relative signs are known, the endpoints determine the exact error. A group improves the report precisely when the inner product of its endpoints exceeds the upper risk weight outside it. This test solves the joint choice of measurements and comparisons. Optimal plans at successive budgets can be incompatible. We give a quadratic-time algorithm for the best sequence under an unknown stopping budget and a simple priority rule within a factor of $1.11987$ of the error attainable with advance notice. Its exact factor is sharp among rules scoring each inquiry by its own market size. In a two-service stress calibrated to 574 weekly US futures reports, the median cost of halving the error is 13 comparisons with known magnitudes and 26 equal-cost inquiries with only upper bounds.
 
-\section{Two market reports and one missing fact}
+\section{Which question should come next?}
 
-Two markets each report that disruption of one of two services can generate a centered sale of five percentage points of open interest. A supervisor cares about the sum of those sales. The two sales may arrive together, giving a variance of 100. If the service producing the larger sale in the first market produces the smaller sale in the second, the variance is zero. For a spread between the same markets the two answers exchange places. No improvement in the precision of the local reports settles this question. One comparison of service labels settles both.
+A supervisor has three opportunities to question four trading desks. It can ask a desk to measure the size of its exposure to a service outage. It can also ask two desks whether the same provider's failure would produce the greater selling pressure. If the upper bounds on squared exposures are $9,3,2,2$, the best three questions consist of two measurements and a comparison. Given a fourth question from the outset, the supervisor would buy just one measurement and three comparisons. The fourth question arrives too late if the first three have already been answered.
 
-With more markets the benefit of a comparison depends on what the supervisor has promised to deliver. Consider eight equally exposed markets. A service comparison identifying the relative sign of any two of them reduces the set of covariance scenarios by half. Four disjoint comparisons leave just one sixteenth of the original scenarios. Yet all four answers together leave the best uniform quadratic forecast with exactly its original worst-case error. Connecting five markets with the same four-comparison budget reduces that error. A supervisor required to honor the local reports exactly would place positive value on the first comparison under either design.
+The decision behind this example is the publication of one covariance matrix. Consider two markets that could each experience a centered sale of five percentage points of open interest. If a single outage moves the two markets together and either provider is equally likely to fail, the variance of their sum can be 100. Interchanging the service labels in one market makes it zero. For a spread, the two answers exchange places. Measuring both local magnitudes exactly leaves the ambiguity intact. Conversely, when five is only an upper bound and the two exposures might vanish, even a perfect match of service labels leaves the sum's variance anywhere between the same two extremes.
 
-This paper gives a decision rule for this information problem. A link is a comparison of two labels whose contents can stay private. For example, a common authority could answer whether the services producing the greater liquidation in two markets coincide. It could report a single bit without releasing a trader's book. This description fixes the information structure. The operational feasibility and confidentiality cost of such a comparison will depend on the institutions involved.
+The Financial Stability Board \cite{fsb} identifies third-party concentration and correlated market behavior as concerns in monitoring financial uses of artificial intelligence. The distinction between how many desks rely on a service and how much they would sell is material here. A provider supporting large positions on both sides of a contract may leave very little net order flow when its clients unwind. Even its direction can differ across contracts. One potential source of information is a common authority that can compare two private labels and return a single bit. We specify the information conveyed by such a comparison and vary its price relative to a measurement.
 
-The financial motivation comes from the difficulty of monitoring correlated exposure to a common service, including shared technology used for trading or risk controls. The Financial Stability Board's monitoring report \cite{fsb} considers provider concentration alongside market correlations. The relevant exposure for a directional stress can be quite different from a count of clients. A service supporting large positions on both sides of one contract can leave little net order flow when clients unwind. Which side dominates can change from contract to contract.
+Our first result concerns a network of comparisons already made. In each connected group, orient the exposures by their known relative signs. The remaining magnitudes may lie in a box, or in a smaller set containing its two opposite endpoints. One unknown sign remains for each group. We find a positive semidefinite report minimizing the largest absolute variance error over all unit portfolios and feasible exposures. When the endpoint test in Theorem~\ref{th:amp} succeeds, a single portfolio and two exposure vectors force the entire loss. When the test fails, different portfolios can require incompatible forecasts. We bound the extra loss of committing to one matrix by a sharp factor of $13/12$.
 
-The main results separate three decisions. The first is how well any one matrix can forecast variances uniformly. For fixed diagonal covariance blocks, only the largest eigenvalue of each block matters. We obtain an exact reduction that also works with blockwise restrictions on the forecast. For a two-service event the unknowns can be just signs. Arbitrary correlations and the two-service model have different implications for individual portfolios, yet the entire matrix error frontier agrees. We quantify the cost of committing to one matrix.
+The second result specifies the questions to ask. Rank markets by squared upper exposure. If the supervisor can measure $d$ markets and connect $c$ by a tree, with $d\le c$, it should use the first $d$ and the first $c$. The worst answers can all occur together. Consequently, adapting the choices to earlier answers offers no advantage under this criterion. We compute the cost of a given reduction even when prices differ. The example with four markets illustrates the remaining difficulty when the budget is uncertain.
 
-The second decision is what the risk report must respect. A minimax forecast can trade error in known variances for protection against unknown dependence. We compute the price of forbidding that trade. A conservative matrix that covers every feasible variance presents a different problem. We measure its aggregate burden by the sum of its stand-alone variance charges. This gives a benchmark for a supervisor reluctant to rely on cancellation.
+Our third result concerns the order in which to place these requests when costs are equal. With the entire list in hand, a dynamic program minimizes the largest loss from stopping at an inconvenient time. For a rule requiring only individual sizes, link each market to the largest and rank a link at about $2.19$ times the score of a measurement at the same market. Theorem~\ref{th:priority} determines the best possible constant for this class of rules, by balancing the losses from ranking links too high and too low.
 
-The third decision is where to spend an information budget. In the two-service experiment, a tree linking the largest squared stress exposures minimizes all three losses. Requiring protection against the deletion of any one link costs exactly one comparison when the budget permits a cycle. The result is ex post in the signs and needs no prior distribution of matches. We use weekly position concentrations to measure how much the design matters under explicit stress assignments.
+The known-magnitude benchmark clarifies which features follow from the reporting obligation itself. With fixed local covariance blocks, one scalar per group suffices to describe a whole range of tolerances. Even a two-service model with only sign uncertainty gives the same error frontier as the larger set allowing all cross correlations for those rank-one blocks. A report that fits the local variances exactly, a free minimax report and a conservative schedule attach different values to information. The same tree is optimal for all three when the magnitudes are known. We develop this benchmark first, then allow unknown magnitudes in Sections~\ref{sec:amp}--\ref{sec:order}.
+
+We apply both experiments to a common panel of public concentration reports. Under a specified stress assignment, nested position shares give a sharp directional bound in each market. The records identify neither the assignment nor common providers. The exercise measures the information requirements of a standardized stress test. It also lets us compare a list based on the previous report with a list chosen after seeing current upper exposures.
 
 \subsection{Relation to earlier results}
 
-Lobo and Boyd \cite{lobo} optimize worst-case portfolio risk under restrictions on a covariance matrix. Here the object chosen before the portfolio is a variance report. A matrix that is a good upper bound for one book can do badly on a spread. Anand, Craig and von Peter \cite{anand} reconstruct missing financial links and investigate the effects of the resulting network on contagion. We keep all admissible links in the uncertainty set and study the value of acquiring particular pieces of information.
+Lobo and Boyd \cite{lobo} optimize worst-case portfolio risk subject to restrictions on a covariance matrix. Here a supervisor chooses a variance report before seeing the portfolio. Anand, Craig and von Peter \cite{anand} reconstruct missing financial links and study how the resulting network affects contagion. We keep all admissible matches in the uncertainty set and value particular additional disclosures. Chincarini and Moneta \cite{cm} study commodity crowding using measures of concentration. We use differences between nested concentration ratios to bound directional pressure from a common disruption.
 
-Several mathematical ingredients have close antecedents. The diagonal approximation problem for Hermitian matrices is studied in \cite{alrv}. Chen et al.\ \cite{chen} impose a trace-one diagonal in a related pure-state problem. Johnston, Li and Plosker \cite[Theorem 2]{jlp} obtain a flat region and a square-root branch for a modified \emph{trace} distance. Their scalar formula, multiplied by half the total weight, agrees exactly with our unrestricted operator radius. We explain the identity below. The balanced-vector criterion behind the flat part is also familiar from correlation matrix completion \cite[Theorem 3.4]{saunderson}. These facts matter for attribution. The contribution here is the equivalence across information sets and reporting rules, the resulting design problem, and its financial application. We give direct proofs so that the change in the decision problem is explicit.
+The known-magnitude formula has a close antecedent. Johnston, Li and Plosker \cite[Theorem 2]{jlp} obtained exactly the scalar expression in Theorem~\ref{th:rad}, up to a factor of half the total weight, for a modified trace distance of pure states. We show how to convert their optimizer into an operator-norm report by a scalar shift. Diagonal approximation in operator norm and a trace-one problem are studied in \cite{alrv,chen}. The cancellation criterion also occurs in correlation matrix completion \cite[Theorem 3.4]{saunderson}. Our reduction explains why arbitrary local ranks and the two-label experiment lead to the same scalar tests. The conservative calculation is related to minimum-trace outer ellipsoids for sums of ellipsoids \cite{halder}.
 
-The conservative calculation is related to minimum-trace outer ellipsoids for sums of ellipsoids \cite{halder}. Relative signs are an elementary noiseless form of synchronization, in contrast to estimation with noisy observations as in \cite{sync}. Our objective charges for the portfolio uncertainty that remains when full synchronization is too costly. For the empirical inputs, Chincarini and Moneta \cite{cm} use trader concentration in studying commodity crowding. Our exercise uses differences between nested concentration ratios to construct separate directional loads for a common-service stress.
+Allowing a range of magnitudes changes the geometry. Shakouri, van Waarde and Camlibel \cite{qmi} find centers of sets described by quadratic matrix inequalities. Here the objects to be covered are outer products of vectors with componentwise restrictions and discrete sign choices. The image need not be centrally symmetric. Its diameter alone can understate the radius even for two scalar markets. The construction in Section~\ref{sec:amp} must control every intermediate outer product as well as the pair that gives a lower bound.
+
+Comparing relative signs is a noiseless synchronization problem, related to the noisy setting of \cite{sync}. When collection may stop, the choice of a sequence is related to incremental maximization \cite{inc}. Our multiplicative guarantee controls the residual error at \emph{each} budget. A guarantee on the gain from the initial report would give little control over that ratio near full information.
 
 \section{One decision for every portfolio}
 
@@ -144,7 +149,7 @@ The identity with \cite{jlp} can now be stated precisely. Put $\rho=xx^\top/W$. 
 
 \subsection{The cost of committing to a matrix}
 
-Suppose the supervisor can answer separately for each book. Let $R_{\rm ask}$ be the infimum of the uniform loss when $w^\top Dw$ in \eqref{eq:loss} is replaced by an arbitrary function of $w$. The midpoint of the smallest and largest possible variance is optimal at every $w$.
+Suppose the supervisor can answer separately for each book. Let $R_{\rm ask}$ be the infimum of the uniform loss when $w^\top Dw$ in \eqref{eq:loss} is replaced by an arbitrary function of $w$. The midpoint of the infimum and supremum of possible variances is optimal at every $w$.
 
 \begin{proposition}\label{pr:ask}
 For $\cX(B)$, $R_{\rm ask}=R$. For $\cS(z)$, put $W_J=\sum_{i\in J}\lambda_i$. Then
@@ -254,6 +259,266 @@ At $s=1/2+\delta$ the gain is $1-\sqrt{1-4\delta^2}$, of order $\delta^2$. Just 
 \begin{example}
 With weights $4,3,2,1$, the free error starts at $5$. Linking the two heaviest markets gives $\sqrt{21}$, versus $5$ for linking the two lightest. Two comparisons forming two separate pairs leave the larger pair with weight at most $7$. A tree on the first three reaches $9$ and reduces the error to $3$. The fitted-error distinction already matters at one edge. Even the lightest pair lowers the fitted loss because its new group supplies exact within-pair covariance.
 \end{example}
+
+\section{When the size of the exposure is also hidden}\label{sec:amp}
+
+Consider two possible disclosures. One identifies the service with the larger directional exposure in each of several markets, up to a simultaneous relabeling. The other supplies the amount of the exposure in a particular market. If the amounts can range from zero to their stated upper bounds, even all the labels together leave two possibilities. The centered losses might all vanish, or the full vector of upper bounds might materialize. Half the distance between those two covariance matrices already equals the error of reporting a multiple of the identity. A label has a different value once some magnitudes are known.
+
+\subsection{A radius from the two endpoints of each group}
+
+Within each comparison group change coordinates by the known relative signs. The remaining ambiguity is one sign per group and a nonnegative vector $v_i$ satisfying
+\[
+                 0\le \ell_i\le v_i\le a_i
+\]
+coordinatewise. The admissible set in each group contains both endpoints and may omit any intermediate points. Choices across groups and the remaining signs are independent in the sense of a Cartesian product, with no probability law. A complete vector is $y=(\sigma_i v_i)_i$ and its covariance is $yy^\top$. Coordinates with upper endpoint zero may be omitted. Our loss is \eqref{eq:loss} without the local restrictions. At a zero coordinate a label can be assigned by convention.
+
+Write $W=\sum_i\|a_i\|^2$. For a particular group use
+\[
+ C=\|a_i\|^2,\qquad B=\|\ell_i\|^2,\qquad
+ P=a_i^\top\ell_i,\qquad T=W-C.
+\]
+Here $C$ is a squared exposure, distinct from the trace criterion in \eqref{eq:trace}. The ordering of the endpoints gives $B\le P\le C$. There is at most one group with $P>T$, since it must have more than half the total upper weight.
+
+\begin{theorem}[Uncertain magnitude and known relative signs]\label{th:amp}
+If no group has $P>T$, the least uniform matrix error is $W/2$. If a group has $P>T$, the least error is
+\begin{equation}\label{eq:amp}
+ R=\frac{C-B+\sqrt{(C+B+2T)^2-4(P-T)^2}}4.
+\end{equation}
+In the second case two feasible covariances alone force this value, even if answers may depend on the portfolio. In both cases the same error is attainable for the full coordinate boxes.
+\end{theorem}
+
+Thus the statistic deciding whether the report improves is the inner product of the lower and upper exposures in one group, compared with all upper weight outside it. The norm of the upper vector alone can substantially overstate the benefit of the links. For example, if every lower endpoint is a fraction $\eta$ of its upper endpoint, the group must contain strictly more than $1/(1+\eta)$ of total weight. If all magnitudes are measured, $B=P=C$ and \eqref{eq:amp} recovers the square-root branch of \eqref{eq:free}.
+
+\begin{proof}
+Reporting $(W/2)I$ always works at radius $W/2$. If all $C\le W/2$, taking every magnitude at its upper endpoint and varying the signs gives the matching lower bound by Theorem~\ref{th:rad}. Otherwise let the unique largest group have $C>T$, abbreviate its endpoints by $a,\ell$, and concatenate the other upper endpoints into $b$, so $\|b\|^2=T$.
+
+\emph{Why a large upper endpoint may be useless.}
+Suppose $P\le T$. By averaging over group signs we can take a report with no cross terms between groups. Write its radius as $r$. If $T=0$, the lower endpoint is zero and the two extremes give the claim. For $T>0$ put $d=b^\top D_{\rm tail}b/T$. The full upper vector with the tail in either orientation gives $r\ge\sqrt{CT}$ by taking half the distance. If $d\ge r$, apply the error matrix for $(a,b)$ to the unit vector $(0,b/\sqrt T)$ and keep the first block and the projection onto $b$. Then
+\[
+              r^2\ge CT+(T-d)^2\ge CT+(T-r)^2,
+\]
+where $r\ge T$. This yields $2r\ge W$.
+
+If $d\le r$, the book $(a,-(P/T)b)$ is orthogonal to the feasible vector $(\ell,b)$. Its reported variance is at most $r(C+P^2/T)$. Restoring the tail to $b$ raises that report by $d(T-P^2/T)$, so the reported variance of $(a,b)$ is at most $rW$. Yet it can be $W^2$ before normalization. Its squared exposure is $W$, which again gives $2r\ge W$.
+
+\emph{The pair forcing the error.}
+Now let $P>T$. Use the vectors $(a,b)$ and $(\ell,-b)$. For any $u,v$ with $\|u\|\ge\|v\|$, the norm of $uu^\top-vv^\top$ is
+\[
+ \frac{\|u\|^2-\|v\|^2+
+     \sqrt{(\|u\|^2+\|v\|^2)^2-4(u^\top v)^2}}2 .
+\]
+This follows by taking the trace and the product of the two eigenvalues on their span, allowing a zero eigenvalue. Half that norm for the chosen vectors is \eqref{eq:amp}. A unit eigenvector for the difference gives a single portfolio on which the two variance answers are this far apart after division by two.
+
+\emph{One report for every intermediate magnitude.}
+Let $r$ be the right side of \eqref{eq:amp} and $s=2r$. The case $s=0$ gives a single covariance. Otherwise put
+\[
+ q=\frac{P-T}{s+B+T},\qquad
+ d=r\frac{1-q}{1+q},\qquad
+ \alpha=\frac{r+d}{r+d-T},\qquad
+ \beta=\frac{r-d}{r-d+T}.
+\]
+The distance calculation gives $s\ge C-B$. Thus $0<q<1$ since $P\le C$ and the equality case at $T=0$ with $P=C$ has $s=0$. Squaring \eqref{eq:amp} gives
+\[
+              W-s=q(P-T),\qquad s-(1+q)T=C-qP>0.
+\]
+In particular $r+d>T$. These choices balance the two error constraints. They give $\beta P=q(s+\beta B)$ and
+\begin{equation}\label{eq:normrank}
+  \alpha a^\top(sI+\beta\ell\ell^\top)^{-1}a
+  =\frac{\alpha}{s}\left(C-\frac{\beta P^2}{s+\beta B}\right)
+  =\frac{\alpha}{s}(C-qP)=1.
+\end{equation}
+The first equality follows by inverting in the direction of $\ell$ and on its orthogonal complement. By the rank-one test, $\alpha aa^\top-\beta\ell\ell^\top\preceq sI$. This difference is entrywise nonnegative since $\alpha\ge1\ge\beta$. Its operator norm is at most $s$ by replacing each vector by its coordinatewise absolute value in the quadratic form.
+
+Use the report
+\[
+          D=\diag(D_0,dI),\qquad
+          D_0=\tfrac12(\alpha aa^\top+\beta\ell\ell^\top).
+\]
+For any $\ell\le v\le a$, both $\alpha vv^\top$ and $\beta vv^\top$ lie entrywise between $\beta\ell\ell^\top$ and $\alpha aa^\top$. Their differences from $D_0$ are bounded entrywise in absolute value by half the nonnegative matrix just considered. Hence
+\[
+            \alpha vv^\top-D_0\preceq rI,\qquad
+                 D_0-\beta vv^\top\preceq rI .
+\]
+After a common sign flip any actual vector has the form $(v,w)$ with $\|w\|^2\le T$. Taking Schur complements on the tail in $rI+D-yy^\top$ and $rI-D+yy^\top$ replaces $\alpha,\beta$ in the two preceding tests by
+\[
+       \frac{r+d}{r+d-\|w\|^2}\le\alpha,\qquad
+       \frac{r-d}{r-d+\|w\|^2}\ge\beta,
+\]
+respectively. The tail blocks are positive definite because $r+d>T$ and $r>d$. Both error tests follow. Finally, undo the known coordinate sign changes.
+\end{proof}
+
+
+\subsection{The price of one matrix with uncertain magnitudes}
+
+\begin{corollary}\label{cor:ratio}
+In the endpoint model,
+\[
+               R_{\rm ask}\le R\le \frac{13}{12}R_{\rm ask}.
+\]
+The constant is sharp. If each group contains the segment joining its endpoints, the sharper constant $3/(2\sqrt2)$ applies and is sharp.
+\end{corollary}
+
+\begin{proof}
+The pair in Theorem~\ref{th:amp} gives equality $R_{\rm ask}=R$ whenever $P>T$. If all $C\le W/2$, apply Proposition~\ref{pr:ask} to the upper vectors. It remains to consider a group with $C>T$ and $P\le T$. Put $x=T/C$. Flipping the tail at the upper endpoint and using the two different endpoints with opposite tails give, respectively,
+\[
+     \frac{R_{\rm ask}}W\ge
+        \frac{\sqrt{x}}{1+x},\qquad
+     \frac{R_{\rm ask}}W\ge
+        \frac{1+\sqrt{1+4x}}{4(1+x)} .
+\]
+For the second bound use half the distance calculated in the proof of the theorem. At fixed $C,T$ the expression
+$C-B+\sqrt{(C+B+2T)^2-4(T-P)^2}$ is nondecreasing separately in $B$ and in $P$ on this range. Setting both to zero gives the displayed bound. The first function increases and the second decreases on $[0,1]$. They agree at $x=4/9$ with value $6/13$. Since $R=W/2$, this gives the claim.
+
+For sharpness use two scalar groups. The first magnitude is either zero or three and the second is two. The three distinct outer products have pairwise operator distance 12. Thus $R_{\rm ask}=6$ while $R=13/2$. If the segment is available instead, choose a vector $v$ on it with $a^\top v=T$, possible since $P\le T<C$. Then $(a,b)$ and $(v,-b)$ are orthogonal and half the distance is $W/2$. In the remaining balanced case three fixed equal magnitudes give equality in the sharper bound.
+\end{proof}
+
+
+\section{Buying magnitudes and comparing labels}\label{sec:mix}
+
+Start with a local upper amplitude $a_j$ in each market and no positive lower bound. Both zero and $a_j$ are possible. A local inquiry gives the exact magnitude, leaving the label private. A comparison gives the relative sign of two markets without giving either magnitude. To make the information experiment precise, a neutral market retains a private label even at magnitude zero. No answer identifies a service by name. We allow the inquiries to be chosen in any order and measure loss in the worst case over the resulting answers.
+
+Index the $n$ nonzero upper bounds so that $b_j=a_j^2$ decreases weakly and put $V_c=\sum_{j=1}^c b_j$, $V_0=0$ and $W=V_n$. These are weights before any inquiry. For nonnegative $L,U,T$ define
+\begin{equation}\label{eq:mixed}
+ \mathcal R(L,U,T)=
+ \begin{cases}
+  (L+U+T)/2, & L\le T,\\[2pt]
+  \dfrac{U+\sqrt{U^2+4U(L+T)+16LT}}4, & L>T .
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[Optimal joint collection]\label{th:mixed}
+With at most $c-1$ comparisons and $d$ local inquiries, where $1\le c\le n$ and $0\le d\le c$, the worst possible error of an optimal policy is
+\[
+                    \mathcal R(V_d,V_c-V_d,W-V_c).
+\]
+Compare the first $c$ markets along a tree and measure the first $d$. Choosing future inquiries from earlier answers cannot lower the worst-case error. If more than $c$ local inquiries are available, truncate $d$ to $c$. The formula also holds for discrete amplitude sets containing the two endpoints.
+\end{theorem}
+
+\begin{proof}
+In any component let $L$ denote the sum of measured squared magnitudes, $U$ the unmeasured upper weight and $T$ all weight outside, using the measured values wherever available. Then $B=P=L$ and $C=L+U$ in Theorem~\ref{th:amp}. Formula \eqref{eq:mixed} is the radius if this component gives an improvement, and the trivial bound otherwise. The actual optimum is the minimum of these expressions over components.
+
+For the proposed design consider the component of the first $c$ markets. Its expression is nondecreasing in the measured sum $L$ at fixed $U,T$, directly from \eqref{eq:mixed}, including the join at $L=T$. Thus measuring values below their upper bounds can only help this guarantee.
+
+For a lower bound follow the transcript on which every amplitude is at its maximum and every sign is positive. Other assignments giving the same answers follow the same path by induction. On this path $W$ is fixed. For a component, $L\le V_d$ and $T\ge W-V_c$ since it has at most $c$ markets. At fixed $W$, the expression in \eqref{eq:mixed} improves as $L$ rises or $T$ falls. To see this, a target error $s/2$, $0<s<W$, is attained exactly when
+\begin{equation}\label{eq:targetmix}
+       L>T,\qquad \frac{(L-T)^2}{s+L+T}\ge W-s .
+\end{equation}
+This follows by solving the quadratic for $2\mathcal R$. The fraction increases with $L$ and decreases with $T$ on $L>T$. The best two bounds on $L,T$ are attained together by the proposed design. This argument covers every adaptive path on the chosen input, including a fixed random seed. It also proves the truncation statement.
+\end{proof}
+
+With equal costs, look over $d+c-1\le k$. With different costs, change this linear constraint. The threshold for any strict improvement has the simple form
+\begin{equation}\label{eq:firstgain}
+                          V_d+V_c>W .
+\end{equation}
+For fixed $c+d$ the left side is largest when $c$ and $d$ differ by at most one, since the increments of $V$ decrease. This yields a quick check on the first useful budget. It can be a poor rule for choosing the subsequent inquiries.
+
+For example, with $n$ unit weights and $k\le2n-1$, no gain is possible until $k=n$. Thereafter use $c=n$, $d=k+1-n$. Indeed, with the budget exhausted $L-T=k+1-n$ is fixed, and \eqref{eq:targetmix} favors the smallest $L+T$, obtained at the largest $c$. A tree on every market has no value by itself under this loss, yet it belongs to an optimal plan as soon as the first improvement is possible.
+
+Two necessary conditions illustrate the scale of a large reduction. To cut the initial error in half, even measuring every linked market requires $V_c/W\ge (2+\sqrt3)/4$, about 93.3 percent. Even linking every market requires $V_d/W\ge (1+\sqrt5)/4$, about 80.9 percent. Substituting $s=W/2$ and taking $U=0$ or $T=0$ in \eqref{eq:targetmix} gives the respective thresholds. The joint test specifies how to trade the two resources at interior points.
+
+
+\section{If collection can stop after any answer}\label{sec:order}
+
+A supervisor who can ask a third question need not know whether there will be a fourth. This matters even with four markets. Take squared upper exposures $9,3,2,2$. At cost three the unique optimal pair $(d,c)$ is $(2,2)$. At cost four it is $(1,4)$. The competing normalized errors $2\mathcal R/W$ are
+\[
+\begin{array}{cclcl}
+ k&&\text{optimum}&&\text{next best}\\
+ 3 &&\sqrt{3}/2 && (5+\sqrt{533})/32\\
+ 4 &&(7+\sqrt{301})/32 &&(2+\sqrt{500})/32 .
+\end{array}
+\]
+Both inequalities are strict. At cost three the supervisor has already bought two local measurements. Following the cost-four optimum would require returning one of them.
+
+Assume equal costs in this section. Compare any ordered plan with a benchmark told the final budget $k$ in advance. Let $r_{d,c}=2\mathcal R(V_d,V_c-V_d,W-V_c)/W$ and $r_k^*=\min_{d+c=k+1}r_{d,c}$ over $0\le d\le c\le n$, $c\ge1$. We measure both additive regret $r_{d,c}-r_k^*$ and the ratio $r_{d,c}/r_k^*$. At full information both errors are zero and we use ratio one. The comparison is of worst errors remaining, including the possibility of a stop immediately after the first answer.
+
+\subsection{The best sequence for a specified list}
+
+\begin{proposition}\label{pr:path}
+A sequence minimizing the maximum additive regret over all stopping budgets can be found in $O(n^2)$ operations after sorting. The same holds for minimizing the maximum ratio. In both cases it suffices to extend a tree or measure the next magnitude in decreasing order of upper weight.
+\end{proposition}
+
+\begin{proof}
+On the all-maximum, all-positive transcript mark a point $(d,c)$ after each step, where $d$ counts local measurements and $c$ is one plus the number of comparisons. Taking the smaller coordinate as the first and the larger as the second weakly improves the bound of Theorem~\ref{th:mixed}. In fact, a component contains at most $\min(d,c)$ measured markets, and its weight is at most $V_{\max(d,c)}$. Redundant inquiries can first be replaced by unused informative ones. More explicitly, a policy may simulate any repeated magnitude or any comparison within a connected component from information already obtained, at zero further cost. It may fill the saved steps with the next requested inquiries and finish by completing a spanning tree and the local reports. There are at most $n-1$ useful comparisons and $n$ useful measurements. Sorting the two coordinates at each step still gives a path of unit increments. Conversely each such path is implemented by measuring the first $d$ markets and keeping the first $c$ connected. Its guarantee holds on every transcript.
+
+For either loss $e_{d,c}$ at a single budget, initialize $H_{0,1}=e_{0,1}$ and compute
+\[
+ H_{d,c}=\max\left\{e_{d,c},\
+                   \min(H_{d-1,c},H_{d,c-1})\right\},
+\]
+omitting infeasible predecessors. The last step must have come from one of the indicated states. This proves the recurrence for the smallest possible maximum loss on the path to $(d,c)$. Backtracking from $(n,n)$ gives the sequence.
+\end{proof}
+
+\subsection{A priority rule requiring only the individual weights}
+
+The preceding design uses the entire list. A simpler procedure puts one priority on a local inquiry and another on a link. Anchor the comparisons at the largest market. Give the measurement of market $i$ score $b_i$, and its link to the anchor score $\theta b_i$ for $i>1$. Take the operations in decreasing score order. Ties within either list follow the same market order. The anchor itself needs no link.
+
+Call a rule \emph{size-based} if the two scores are fixed, strictly increasing functions of the individual squared exposure, with the link score at least the measurement score at the same exposure. They do not depend on the rest of the list, its size or the budget. A link precedes its own measurement at a tie. This restriction allows a market to be placed on the list using its own report. It excludes the sequence in Proposition~\ref{pr:path} when the latter uses the other markets' weights.
+
+\begin{theorem}[A sharp priority rule]\label{th:priority}
+Let $\alpha$ be the root of $4\alpha^3-6\alpha^2-\alpha+1=0$ in $(0,1/2)$. Set
+\[
+        \theta=\frac{1+\alpha}{1-\alpha}=2.189534\ldots,\qquad
+        K=\sqrt{2(1-\alpha)}=1.119866\ldots .
+\]
+At every budget and on every list of positive upper weights, the priority rule has worst error at most $K$ times the optimum at that budget. No size-based rule has a smaller universal factor, even if its two score functions are nonlinear.
+\end{theorem}
+
+The rule puts more weight on establishing a connection than on measuring another exposure. The factor is a guarantee on the remaining error. Near full information, a comparison to the initial error would permit a rule to miss nearly all the remaining improvement.
+
+\begin{proof}
+Normalize $W=1$. At cost $k$ the priority rule maximizes $L+\theta(1-T)$ among feasible pairs. The score of any prefix is this quantity less the constant $\theta b_1$. The sorted prefix is feasible because a market's link precedes its measurement, with the anchor already present. Equivalently the rule maximizes
+\[
+                  z=L-T+\alpha U,\qquad U=1-L-T .
+\]
+Write $u=U$. At fixed score $z$ the normalized error is
+\begin{equation}\label{eq:contour}
+      f_z(u)=\tfrac12\left(u+\sqrt{(2-u)^2-4(z-\alpha u)_+^2}\right).
+\end{equation}
+
+We compare this error with the optimum at the same budget, whose score we denote by $z_0$. If $z_0\le0$ the optimum error is one. For $0<z_0\le\alpha$ the optimum error is at least $\sqrt{1-z_0^2}$. Indeed the function of $u$ is concave up to the point at which $z_0-\alpha u=0$ and constant at one thereafter. On the first part the square root is the geometric mean of two nonnegative affine functions. The minimum is at an endpoint. This gives a ratio at most $1/\sqrt{1-\alpha^2}$.
+
+Now take $z_0>\alpha$. For any score $z\ge z_0$ the allowable interval is
+\[
+                       0\le u\le v(z)=\frac{1-z}{1-\alpha}.
+\]
+It shrinks as $z$ rises, and $f_z(u)$ decreases at fixed $u$. Thus the ratio is bounded by the largest error divided by the smallest error on the single interval at score $z_0$. We can omit $z_0=1$, as then both plans have zero error.
+
+\emph{Reduction to the endpoints.}
+For a fixed $z\in(\alpha,1)$ the function $f_z$ is concave. Its minimum is the lesser of
+\[
+     f_z(0)=\sqrt{1-z^2},\qquad
+     f_z(v)=\tfrac12\big(v+\sqrt{v(4-3v)}\big).
+\]
+Both are concave as functions of $z$, as is their minimum. An interior maximum with value $r$ satisfies $1-r=2\alpha(z-\alpha u)$ by differentiation of \eqref{eq:contour}. Combining with \eqref{eq:contour} gives
+\[
+  r=\frac{1-4\alpha^2+4\alpha^2u}{1+4\alpha^2},\qquad
+  z=\frac{\alpha(4-(1-4\alpha^2)u)}{1+4\alpha^2}.
+\]
+This is a line segment ending at $u=0$ and $u=v(z)$. Indeed $z(0)<1$, $z(1)>\alpha$, and $z(u)+(1-\alpha)u$ increases strictly through one. Along the segment the numerator of the ratio is affine and the denominator is positive and concave. A bound at both ends holds throughout, by interpolation. It therefore suffices to bound the ratio of the two endpoint errors, in both directions.
+
+\emph{The two costs of a wrong priority.}
+Put $x=\sqrt{(4-3v)/v}\ge1$. Substitution gives
+\[
+    \frac{f_z(v)}{f_z(0)}
+       =\frac{1+x}{\sqrt{2(1-\alpha)(x^2+1+2\alpha)}} .
+\]
+Its maximum occurs at $x=1+2\alpha$. The maximum of its reciprocal is approached as $x$ tends to infinity. Thus the two bounds are
+\[
+       \sqrt{\frac{1+\alpha}{(1-\alpha)(1+2\alpha)}} ,
+       \qquad \sqrt{2(1-\alpha)} .
+\]
+The first also dominates $1/\sqrt{1-\alpha^2}$. Equating the two bounds gives the stated cubic, strictly decreasing on $[0,1/2]$ and changing sign there. This proves the upper bound.
+
+\emph{Sharpness against nonlinear scores.}
+Consider a largest weight $H$ and two further groups of $m$ markets each, with common weights $b>c>0$. Stop after $2m+1$ operations. Compare the measurement score at $b$ with the link score at $c$. Strict monotonicity ensures that for a fixed $c$ we can choose $b/c$ arbitrarily close to $\theta$ without a tie.
+
+If the link wins, the rule links all markets and measures just the anchor. If the measurement wins, it links and measures the first $m+1$ markets. Both plans cost the same. For the limiting ratio $b/c=\theta$ they lie at the two endpoints of the same score interval above, with
+\[
+    v=\frac{m(b+c)}{H+m(b+c)},\qquad
+    x^2=1+\frac{4H}{m(b+c)} .
+\]
+If links win along a sequence tending to $\theta$, choose $H=m(b+c)(\alpha+\alpha^2)$ so that $x=1+2\alpha$, taking $m$ large enough that $H>b$. If measurements win along such a sequence, let $H$ grow relative to $m(b+c)$, so $x$ tends to infinity. The comparison of the two scores is unchanged when $H$ varies. In the latter case the ratio tends to $2/\sqrt{1+b/c}$ as $H$ grows, then to $K$ as $b/c$ tends to $\theta$. In either case the chosen plan costs a factor approaching $K$ relative to the other feasible plan. At least one case occurs along a subsequence. This proves sharpness.
+\end{proof}
 
 \section{An application to directional liquidation}
 
@@ -446,22 +711,87 @@ For the lower endpoint, use the displayed leading set even if its ranks move. It
 
 In every primary week the upper endpoint for $t=1$ is below one half. Applying the decreasing function \eqref{eq:ratio} gives weekly intervals for the minimum budgets. Both endpoint medians are two for the first improvement and thirteen for a halving. The two bounds agree on the exact weekly budget on 481 and 313 dates respectively. The median intervals for the 10 and 25 percent targets are $[5,6]$ and $[8,9]$. Stability of the median can coexist with meaningful uncertainty about individual weeks.
 
+\section{The value of knowing how much to ask}\label{sec:panelmix}
+
+\subsection{Using the public numbers as upper bounds}
+
+Suppose the supervisor knows the four concentration totals in each market but does not know which ranks use which service. We take the displayed numbers as inputs to a continuous stress experiment, allowing fractional positions. Proposition~\ref{pr:loads} gives the upper amplitude. Zero is also possible. On each side, replace the top four positions by their mean and the next four by their own mean. This preserves both reported totals and the weak ordering of the two groups. Give each service two positions from each quartet. The two services now produce identical sales. An assignment attaining the upper endpoint remains possible with these same positions.
+
+The construction concerns the eight ranks on each side. We impose no additional restrictions from integer contract sizes, other reported statistics or a trader's identity in another market. At a tie the choice of private label is free. It follows that both endpoints are available independently, even if some intermediate amplitudes are unavailable. Using $b_j=(a_j^{\rm cross})^2$, Theorem~\ref{th:mixed} applies. The calculations that follow condition on the displayed values. The rounding analysis for known amplitudes above has a different uncertainty set.
+
+\begin{table}[htbp]
+\centering
+\caption{Cost of reducing uniform error when magnitudes are unknown}\label{tab:joint}
+\setlength{\tabcolsep}{5.5bp}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Price & Target & Cost & Local & Links & Both & All links & Wins\\
+\midrule
+\JointRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\linewidth}
+\small A comparison costs one unit. Price is the cost of one local measurement. Any denotes a strict improvement. Other targets require at least the indicated reduction from $W/2$. Cost, Local and Links are separate medians of the optimal cost and its two counts. A cost tie favors fewer measurements. Both requires measuring every market in the connected group. All links requires a spanning tree on all 22 markets. The last column counts dates on which the unrestricted plan costs strictly less than each of these two alternatives. Each row covers 574 dates.
+\end{minipage}
+\end{table}
+
+The first row of Table~\ref{tab:joint} illustrates the distinction between a threshold and a material gain. With equal prices, the median cost of the first improvement rises from two comparisons in the known-magnitude experiment to five inquiries. Halving the error costs 26 inquiries, twice the median in the earlier experiment. At this target the optimal mix saves at least one inquiry against \emph{both} restricted plans on 451 dates. The counts in the median columns need not add up to the median cost.
+
+At a measurement price of four, the two restricted plans are quite different. A supervisor insisting on a measurement in every linked market spends a median of 69 units to halve the error. Linking all markets before choosing the number of measurements costs 57. The joint choice costs 55. The last few links are relatively cheap in this experiment. At the smaller target of a ten percent reduction, the median cost of completing the whole tree is 29 against 22 for a joint choice. The best plan saves money relative to both alternatives on every date at that target.
+
+\subsection{The cost of a fixed order}
+
+At equal prices, each weekly report gives 44 possible stopping points, including the empty plan and all 43 inquiries. On 487 dates one sequence attains the optimum at every budget. The other 87 dates require a compromise. We minimize the largest additive gap in Proposition~\ref{pr:path}. All gaps below are in percentage points of the initial error.
+
+Consider the report for 15 September 2020. At seven inquiries the unique optimal counts are four measurements and three comparisons. At eight they are three measurements and five comparisons. A sequence minimizing the largest gap uses three measurements and four comparisons at seven, then adds a comparison. At seven it leaves 97.4241 percent of the initial error, against 97.3852 percent under advance notice. The difference of 0.03892 percentage points, before rounding the two values, is the largest minimized gap in the panel. The incompatibility is real, but on this panel it costs little once the entire list can be optimized.
+
+The individual scores of Theorem~\ref{th:priority} entail larger costs. The weekly maximum additive gap has median 1.726 and maximum 3.695 percentage points. The largest relative loss occurs elsewhere. On 6 December 2016 after 41 inquiries, the rule measures 21 markets and links 21 into one group. The optimum measures 20 and links all 22. The residual errors are about 5.201 and 4.765 percent of the initial value. Their ratio, about 1.09143, is below the universal bound but illustrates the sensitivity of ratios near completion.
+
+\begin{table}[htbp]
+\centering
+\caption{Committing to a sequence before the current report, 2020--2025}\label{tab:stale}
+\setlength{\tabcolsep}{4.7bp}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Mean reduction at budget}&\multicolumn{2}{c}{Worst gap}&Mean\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Plan & 13 & 26 & 39 & Median & p90 & gap\\
+\midrule
+\VintageRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\linewidth}
+\small All entries are percentages of initial error. Budget known uses current weights and the optimum at each budget. List minimizes the largest additive gap. Scores uses individual priorities. Prior fixes both market order and inquiry type from the immediately preceding report. Worst gap is the maximum within each week across budgets, summarized by its median and nearest-rank 90th percentile over 313 weeks. Mean gap averages across the 42 interior budgets and all weeks. Entries are rounded to three decimals.
+\end{minipage}
+\end{table}
+
+A procedure that cannot wait for the report also has to choose \emph{which} markets to approach in advance. We use the same 313 evaluation dates as in Table~\ref{tab:design}. For each prior plan, freeze the entire sequence, including the anchor, using the preceding report. Then evaluate the chosen markets at current upper bounds. The measured markets still belong to the connected group. All other markets are unmeasured singletons, so \eqref{eq:mixed} applies directly with the actual sums in that group.
+
+At 26 inquiries the prior list reduces the error by 51.573 percent on average, compared with 52.273 percent for the current budget optimum. A supervisor able to use current upper bounds but restricted to the simple scores achieves 52.187 percent. At 13 inquiries the prior list edges out the current scores. Near the first improvement, the choice between measuring and linking can matter as much as having fresh ranks. Across all interior stops, using the preceding list costs 0.514 percentage points on average, compared with 0.295 for current scores. These are chronological comparisons on the archived panel, subject to the release and selection limitations described above.
+
 \section{Interpretation and limits}
 
-A reporting choice can change the case for data collection. If a desk wants a quadratic approximation with small worst absolute error, isolated comparisons may have no value under that criterion. If it must fit local reports or charge each portfolio conservatively, the same comparisons already have value. A claim about the optimal information budget should therefore specify a loss, a benchmark and a threshold for improvement. The common tree result makes that comparison especially transparent.
+A match across markets matters only through the exposures it connects. In the known-magnitude model, enough weight must be connected to move the free report away from its initial error. In the upper-bound model, a connected market whose magnitude has been measured can do two jobs. It adds to the measured weight inside the group and removes uncertainty outside. A market whose orientation alone is known does only the second job. This is why a sensible ordering of markets is not yet an ordering of questions.
 
-There are practical limits to the result. First, the two-label assumption yields a single conditional factor and one ambiguity per connected component. Many providers with overlapping mandates or several joint failures can leave additional ambiguity even after a tree has been observed. The block reduction remains available whenever local covariance blocks are known and missing cross blocks are unrestricted. The additivity step in the tree theorem then requires separate justification. Second, nonlinear price impact, endogenous hedging and persistence of provider mandates lie outside the scenario. Third, the calculations do not estimate comparison costs or outage probabilities. They quantify what a specified information budget can accomplish conditional on the stress. Finally, a service registry can contain more information than one relative sign. A redesign that also reveals positions or identities would change the feasible set.
+The result applies to a particular reporting obligation. A desk protecting one specified portfolio can use a different answer for every portfolio. A supervisor preserving known local variances or imposing a conservative charge has different incentives even with identical information. For an implementation, the first inputs to elicit are the objective of the report and the costs of the two disclosures.
 
-A useful empirical extension would compare the two assignments with confidential, time-stamped service mappings, retaining separate measures for the error in each local loading and the error in cross-market orientation. Public position concentrations alone leave both specifications feasible. Their large difference in Table~\ref{tab:univ} is itself a reason to distinguish those two measurements.
+The two-label experiment leaves one common sign per group. With several providers, overlapping mandates or joint disruptions, the remaining set need not have this form. The block result continues to apply to fixed local covariance blocks with unrestricted cross blocks, but the additivity of the leading eigenvalue needs a separate argument. Nonlinear market impact, hedging responses and persistence of mandates are outside the stress design. We do not estimate the probability of a disruption or the price of either inquiry.
+
+A direct empirical test would need time-stamped provider assignments and local positions. One could compute realized directional amplitudes, compare those with the public bounds and then mask only the cross-market labels. A second exercise could mask the magnitudes as well. The difference would measure how much of the information cost in Table~\ref{tab:joint} stems from the absence of local measurements rather than from anonymity across markets.
 
 \section*{Replication}
 
-The companion repository contains the weekly extract and annual source hashes. With Python 3.10 or later and its standard library, run \texttt{python verify.py}. The program regenerates four panel specifications, the historical policy comparisons, table rows and figure coordinates, and compares them with the supplied files. The optional \texttt{extract.py} and \texttt{crosscheck.py} rebuild the extract and compare it with the public reporting endpoint respectively. The snapshot run needs no network.
+The repository includes the weekly extract, source hashes and all scripts. Run \texttt{python verify.py} and \texttt{python collection.py} with Python 3.10 or later and its standard library. Both accept \texttt{--export DIR} to regenerate the supplied outputs. The optional programs \texttt{extract.py} and \texttt{crosscheck.py} rebuild the extract and check it against the public reporting endpoint. The supplied snapshot runs offline.
 
-The series use integer twentieths of a percentage point for amplitudes. Comparisons of squared radii and the reporting-precision bounds use integer arithmetic. The fitted radius uses 54 bisection steps. Separate finite tests use rational semidefinite elimination on signed matrices and enumerate graphs on up to five vertices. They supplement the proofs and test the implementation. They give no evidence on the actual market allocation of services.
+Amplitudes are in integer twentieths of a percentage point. Target comparisons use integer inequalities. The fitted radius uses 54 bisection steps. For sequences we round the normalized radius down in units of $10^{-15}$ by integer square root and check exact ties at the optimum algebraically. Thus the zero-gap classification is exact. The error of an additive gap on this grid is less than $10^{-15}$, also after taking a maximum over budgets and a minimum over paths. For ratios we round the numerator up and the denominator down.
+
+Run \texttt{python collection\_audit.py} for a separate computation. It checks the cost choices, paths and dated comparisons with 65-digit arithmetic and tests whether a smaller maximum gap is reachable on the grid. It also checks both matrix inequalities for the report in Theorem~\ref{th:amp} in 185 small endpoint specifications, using exact arithmetic in quadratic fields. These finite checks complement the arguments above.
 
 \section*{Acknowledgment}
-The author thanks Astra, the OpenAI Codex assistant, for proposing the question, developing the reductions and proofs, constructing the stress scenarios, retrieving and checking the public data, writing the replication software and drafting the manuscript. The author set the research and replication objectives. The US Commodity Futures Trading Commission is the source of the position data. The calculations, assumptions and interpretations are independent of the Commission.
+
+The author set the research and replication objectives and requested a substantive revision. Astra, an OpenAI Codex assistant, proposed the problem, derived the results, constructed the stress experiments, assembled and checked the public data, wrote and ran the replication programs and drafted the manuscript. The US Commodity Futures Trading Commission supplied the underlying public position data. The assumptions, results and interpretation are independent of the Commission.
 
 \begin{thebibliography}{99}
 \bibitem{alrv} E. Andruchow, G. Larotonda, L. Recht and A. Varela.
@@ -473,6 +803,9 @@ BIS Working Papers 455, 2014.
 \bibitem{sync} A. S. Bandeira, N. Boumal and A. Singer.
 Tightness of the maximum likelihood semidefinite relaxation for angular synchronization.
 \href{https://arxiv.org/abs/1411.3272}{arXiv:1411.3272}, 2014.
+\bibitem{inc} A. Bernstein, Y. Disser, M. Groß and S. Himburg.
+\href{https://doi.org/10.1007/s10107-020-01576-0}{General bounds for incremental maximization}.
+\emph{Mathematical Programming} 191 (2022), 953--979.
 \bibitem{chen} J. Chen, S. Grogan, N. Johnston, C.-K. Li and S. Plosker.
 \href{https://doi.org/10.1103/PhysRevA.94.042313}{Quantifying the coherence of pure quantum states}.
 \emph{Physical Review A} 94 (2016), 042313.
@@ -491,6 +824,9 @@ The modified trace distance of coherence is constant on most pure states.
 \bibitem{saunderson} J. Saunderson, V. Chandrasekaran, P. A. Parrilo and A. S. Willsky.
 \href{https://doi.org/10.1137/120872516}{Diagonal and low-rank matrix decompositions, correlation matrices, and ellipsoid fitting}.
 \emph{SIAM Journal on Matrix Analysis and Applications} 33 (2012), 1395--1416.
+\bibitem{qmi} A. Shakouri, H. J. van Waarde and M. K. Camlibel.
+\href{https://doi.org/10.1007/s00498-025-00424-w}{Chebyshev centers and radii for sets induced by quadratic matrix inequalities}.
+\emph{Mathematics of Control, Signals, and Systems} 37 (2025), 1007--1034.
 \bibitem{data} US Commodity Futures Trading Commission.
 \href{https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm}{Commitments of Traders historical compressed data}.
 Legacy Futures Only, annual files for 2015--2025.
@@ -501,3 +837,4 @@ Spreading, number of traders, percentages and concentration ratios.
 \href{https://publicreporting.cftc.gov/Commitments-of-Traders/Legacy-Futures-Only/6dca-aqww}{Public Reporting Environment, Legacy Futures Only}, dataset 6dca-aqww. Archive and API accessed 13 December 2026, Beijing time.
 \end{thebibliography}
 \end{document}
+
