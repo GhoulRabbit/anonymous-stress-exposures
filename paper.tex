@@ -1,18 +1,12 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
 \displaywidowpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -31,11 +25,18 @@
 \input{tables.tex}
 \input{collection.tex}
 \hypersetup{pdftitle={Linking Anonymous Exposures in Cross-Market Stress Tests},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Linking Anonymous Exposures\\in Cross-Market Stress Tests\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 2.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Linking Anonymous Exposures\\ in Cross-Market Stress Tests\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 13 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 A supervisor can ask how large an exposure is or whether two markets depend on the same service. Which should it ask first? We study a covariance report judged by its largest variance error across portfolios and feasible allocations. When local magnitudes lie between two nonnegative vectors and only relative signs are known, the endpoints determine the exact error. A group improves the report precisely when the inner product of its endpoints exceeds the upper risk weight outside it. This test solves the joint choice of measurements and comparisons. Optimal plans at successive budgets can be incompatible. We give a quadratic-time algorithm for the best sequence under an unknown stopping budget and a simple priority rule within a factor of $1.11987$ of the error attainable with advance notice. Its exact factor is sharp among rules scoring each inquiry by its own market size. In a two-service stress calibrated to 574 weekly US futures reports, the median cost of halving the error is 13 comparisons with known magnitudes and 26 equal-cost inquiries with only upper bounds.
@@ -837,4 +838,3 @@ Spreading, number of traders, percentages and concentration ratios.
 \href{https://publicreporting.cftc.gov/Commitments-of-Traders/Legacy-Futures-Only/6dca-aqww}{Public Reporting Environment, Legacy Futures Only}, dataset 6dca-aqww. Archive and API accessed 13 December 2026, Beijing time.
 \end{thebibliography}
 \end{document}
-

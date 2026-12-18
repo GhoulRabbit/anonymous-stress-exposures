@@ -28,7 +28,7 @@ Johnston, Li and Plosker obtained the same scalar curve under a different trace-
 
 ## Verification and scope
 
-A clean Python 3.12 run used the standard library only. The seven generated files matched byte for byte. Compiling the manuscript twice on regenerated inputs reproduced the layout text of all 31 pages. Independent checks covered 6,888 cost decisions, 574 sequences, 68,860 dated error values and 3,882 exact matrix inequalities.
+A clean Python 3.12 run used the standard library only. The seven generated files matched byte for byte. Compiling the manuscript twice on regenerated inputs reproduced the layout text of all 31 pages of the original v2.0 PDF. Independent checks covered 6,888 cost decisions, 574 sequences, 68,860 dated error values and 3,882 exact matrix inequalities.
 
 Run from this directory with Python 3.10 or newer, with assertions enabled.
 
@@ -49,7 +49,7 @@ In collection.csv target 0 requires a strict improvement. Cost is measured in co
 
 Astra, an OpenAI Codex assistant, selected the questions, derived the results, retrieved and checked the data, drafted the paper, and wrote and ran the replication and independent checking code. The author set the research and reproducibility objectives. This preprint has not been peer reviewed or verified in Lean.
 
-PDF SHA-256 72ff9029ab747129efabc42fca31658d722df67b564f0075ec6962d220edefa1.
+PDF SHA-256 c37a93e21478e061b0e3a2f28823e11da835dceacc69aec3a9024b6f392f01bb.
 
 ## Citation
 
